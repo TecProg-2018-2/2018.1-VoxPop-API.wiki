@@ -1,220 +1,256 @@
-* [Indentação](#indentação)
-* [Variaveis e Funções](#variável-e-função)
-* [Classe](#class)
-* [Interface](#interface)
-* [Namespace](#namespace)
-* [Enum](#enum)
-* [`null` vs. `undefined`](#null-vs-undefined)
-* [Tabs vs. Spaces](#spaces)
-* [Array](#array)
-* [Parenteses](#parenteses)
-* [Chaves](#chaves)
-* [Operações](#operações-matemáticas)
+[Declaração](#declaração)   
+[Comentários](#comentários)    
+[Formatação](#formatação)    
+[Imports](#imports)    
+[Estilo do Template](#estilo-do-template)   
+[Estilo da View](#estilo-da-view)     
+[Estilo da Model](#estilo-da-model)    
+[Uso do django.conf.settings](#uso-do-django.conf.settings)
 
 
-## Variável e Função
-* Use `camelCase` para nome de funçoẽs e variáveis.
+------------------------------------------------------------------------
+## Declaração
+* Deve-se evitar a declaração de atributos com nomes inexpressivos. Os atributos, classes e métodos devem ter nomes significativos e claros.
 
 **Não recomendado**
-```ts
-var FooVar;
-function BarFunc() { }
+```py
+n
 ```
 **Recomendado**
-```ts
-var fooVar;
-function barFunc() { }
+```py
+nome
 ```
 
-* Use uma única declaração para cada variável quando inicializar a mesma. 
+* Cada atributo deve ser nomeado em caixa baixa, e quando necessário o uso de mais de uma palavra, deve-se separá-las utilizando um _underscore_.
+
+**Exemplo** 
+```py
+nome_do_atributo
+```
+* Classes devem ser nomeadas com a primeira letra em caixa alta, e não deve-se utilizar _underscore_ para separar classes com mais de uma palavra. Não se deve separar o nome da classe do parênteses com espaço.
+
+**Exemplo** 
+```py
+class NomeClasse():
+```
+* Classes devem conter substantivos em seu nome, e não se deve utilizar verbos no nome delas.
 
 **Não recomendado**
-```ts
-var x = 1; var y = 2
+```py
+class RegistraCliente():
 ```
 **Recomendado**
-```ts
-var x = 1, y = 2;
+```py
+class Cliente():
+```
+* Assim como as variáveis, os métodos e parâmetros dele devem ser nomeados em caixa baixa, com cada palavra separada com um _underscore_. Não se deve separar o nome do método dos parâmetros utilizando espaços.
+
+**Exemplo**
+```py
+def cadastra_cliente():
+```
+* O nome do método deve representar claramente o que ele faz, e deve-se utilizar verbos no titulo.
+
+## Comentários
+* Os comentários devem começar com letra maiúscula.
+
+* Os comentários devem estar no mesmo idioma do código.
+
+* Os comentários devem terminar com um ponto final.
+
+* Para comentários curtos de até uma linha, deve-se utilizar #. Para comentários com mais de uma linha, o comentário deve estar entre as aspas.
+
+**Exemplos**
+```py
+def cadastra_cliente():
+    """
+    Método para cadastrar clientes.
+    Mais alguma descrição aqui
+    """                  
+```
+```py
+def remove_cliente():
+#Exclui clientes.
+```
+* Em cada método e classe, deve-se adicionar um comentário descrevendo a funcionalidade que ele implementa.
+
+
+## Formatação
+* O código deve ser identado com _tabs_, utilizando um _tab_ para cada nível de identação.
+
+* O espaço entre dois blocos de código deve ser de apenas uma linha em branco (um _enter_).
+
+## Imports
+* Os _imports_ devem estar organizados na seguinte ordem:
+  * Future	                 ( futuro )
+  * Standard Library	         ( biblioteca padrão)
+  * Third-Party Libraries          ( bibliotecas de terceiros)
+  * Django 		         ( outros componentes do Django )
+  * Local Django    	         ( componentes locais do Django )
+  * try/except
+
+* Os _imports_ de mesmo grupo devem estar organizado em ordem alfabética.
+
+* Utilize importações absolutas para outros componentes do Django e importações relativas para componentes locais.
+
+* _Imports_ que ultrapassam uma linha devem ser quebrados usando parênteses e linhas de continuação separadas por um _tab_. 
+
+* Use uma única linha em branco entre a última importação e qualquer código de nível de módulo.
+
+* Use duas linhas em branco acima da primeira função ou classe. 
+
+* Utilize importações de conveniência sempre que possível. 
+
+**Exemplo que engloba o descrito**
+```py
+# future
+from __future__ import unicode_literals
+
+# standard library
+import json
+from itertools import chain
+
+# third-party
+import bcrypt
+
+# Django
+from django.http import Http404
+from django.http.response import (
+    Http404, HttpResponse, HttpResponseNotAllowed, StreamingHttpResponse,
+    cookie,
+)
+
+# local Django
+from .models import LogEntry
+
+# try/except
+try:
+    import yaml
+except ImportError:
+    yaml = None
+
+CONSTANT = 'foo'
+
+
+class Example:
+    # ...
 ```
 
-## Classe
-* Use `PascalCase` para nome de classes.
 
-**Não recomendado**
-```ts
-class foo { }
+**Não Recomendado**
+```py
+from django.views.generic.base import View
+```
+
+**Recomendado**
+```py
+from django.views import View
+```
+
+## Estilo do template
+* Coloque somente um espaço entre os colchetes e a informação presente.
+
+**Não Recomendado**
+```py
+{{information}}
+```
+
+**Recomendado**
+```py
+{{ information }}
+```
+
+
+## Estilo da View
+* O primeiro parâmetro em uma função de exibição deve ser chamado de _request_.
+
+**Não Recomendado**
+```py
+def my_view(req, foo):
+    # ...
 ```
 **Recomendado**
-```ts
-class Foo { }
+```py
+def my_view(request, foo):
+    # ...
 ```
-* Use `camelCase` para 'class member' e métodos.
-
-**Não recomendado**
-```ts
-class Foo {
-    Bar: number;
-    Baz() { }
-}
-```
-**Recomendado**
-```ts
-class Foo {
-    bar: number;
-    baz() { }
-}
-```
-## Interface
-
-* Use `PascalCase` para nomes.
 
 
-* **Não** use `I` no começo do nome.
+## Estilo da Model
+* Nomes dos campos devem ser minúsculos, usando _underscores_ em vez de _camelCase_.
 
-
-**Não recomendado**
-```ts
-interface IFoo {
-}
+**Não Recomendado**
+```py
+class Person(models.Model):
+    First_name = models.CharField(max_length=20)
+    Last_name = models.CharField(max_length=40)
 ```
 **Recomendado**
-```ts
-interface Foo {
-}
+```py
+class Person(models.Model):
+    first_name = models.CharField(max_length=20)
+    last_name = models.CharField(max_length=40)
 ```
 
-## Namespace
 
-* Use `PascalCase` para nomes.
+* A **classe Meta** deve aparecer após a definição dos campos, com uma única linha em branco separando os campos e a definição de classe.
 
-**Não recomendado**
-```ts
-namespace foo {
-}
+**Não Recomendado**
+```py
+class Person(models.Model):
+    first_name = models.CharField(max_length=20)
+    last_name = models.CharField(max_length=40)
+    class Meta:
+        verbose_name_plural = 'people'
 ```
-**Recomendado**
-```ts
-namespace Foo {
-}
-```
+**Não Recomendado**
+```python
+class Person(models.Model):
+    class Meta:
+        verbose_name_plural = 'people'
 
-## Enum
 
-* Use `PascalCase` para nomes em enums.
-
-**Não recomendado**
-```ts
-enum color {
-}
+    first_name = models.CharField(max_length=20)
+    last_name = models.CharField(max_length=40)
 ```
 **Recomendado**
-```ts
-enum Color {
-}
+```py
+class Person(models.Model):
+    first_name = models.CharField(max_length=20)
+    last_name = models.CharField(max_length=40)
+
+
+    class Meta:
+        verbose_name_plural = 'people'
 ```
 
-* Use `PascalCase` para enum member
+*  A ordem de _model inner classes_ e s_tandard methods_ deve ser a seguinte (observando que estes não são todos necessários):
+  - Todos os campos de banco de dados
+  - Atributos de gerenciador customizados
+  - **class Meta**
+  - **def __str__()**
+  - **def save()**
+  - **def get_absolute_url()**
+  - Qualquer método customizado
 
-**Não recomendado**
-```ts
-enum Color {
-    red
-}
-```
-**Recomendado**
-```ts
-enum Color {
-    Red
-}
-```
 
-## Null vs. Undefined
-
-* De preferência não use nenhum dos dois.
-
-**Não recomendado**
-```ts
-let foo = {x:123,y:undefined};
-```
-**Recomendado**
-```ts
-let foo:{x:number,y?:number} = {x:123};
+* Se as escolhas forem definidas para um determinado campo de modelo, defina cada escolha como uma tupla de tuplas, com um nome totalmente em maiúscula como um atributo de classe na model.
+**Exemplo**
+```py
+class MyModel(models.Model):
+    DIRECTION_UP = 'U'
+    DIRECTION_DOWN = 'D'
+    DIRECTION_CHOICES = (
+        (DIRECTION_UP, 'Up'),
+        (DIRECTION_DOWN, 'Down'),
+    )
 ```
 
-* Use checagem *truthy* para**objetos** que possam ser `null` or `undefined`
 
-**Não recomendado**
-```ts
-if (error === null)
-```
-**Recomendado**
-```ts
-if (error)
-```
+## Uso do `django.conf.settings`
+* Os módulos não devem, em geral, usar configurações armazenadas no **django.conf.settings** no nível superior (ou seja, avaliado quando o módulo é importado).
 
-* Use `== undefined` / `!= undefined` (e não `===` / `!==`) para checar estados `null` / `undefined`.Nunca use outros valores para verificar (exemplo: `''`,`0`,`false`) e.g.
 
-**Não recomendado**
-```ts
-if (error !== null)
-```
-**Recomendado**
-```ts
-if (error != undefined)
-```
+### REFERÊNCIAS
+  * [1]: [Coding style](https://docs.djangoproject.com/ja/2.1/internals/contributing/writing-code/coding-style/)
 
-## Array
-
-* Para arrays faça `foos:Foo[]` em vez de `foos:Array<Foo>`.
-
-## Parenteses
-
-* Não deixe espaços na parte de dentro do parenteses.
-
-**Não recomendado**
-```ts
-if ( x < 10 ) 
-```
-**Recomendado**
-```ts
-if (x < 10) 
-```
-
-## Chaves
-
-* Após o uso das estruturas condicionais e metodos, deve se aplicar espaço antes de abrir chaves(ex: {}).
-* A primeira chave deve permanecer na mesma linha do operador.
-* 'else' deve estar entre chaves, e com espaço separando.
-
-**Não recomendado**
-```ts
-if(variavel = 0)
-{  
-   // código
-}
-else
-{
-   // código 
-}
-```
-**Recomendado**
-```ts
-if(variavel = 0) {  
-   // código
-} else {
-   // código 
-}
-```
-
-## Operações Matemáticas
-
-* Deve-se colocar espaço entre operadores.
-
-**Não recomendado**
-```ts
-variavel=(1+2)*3;
-```
-**Recomendado**
-```ts
-variavel = (1 + 2) * 3;
-```
